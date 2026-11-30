@@ -1,6 +1,6 @@
 # USTEC Phase II - packaging manifest
 
-Originals verified by md5 at pack time; originals left untouched. Digest: REPORT.md / receipt.json / anomalies.csv (phase2_digest.py). Cost tiers PLACEHOLDER (no live USTEC spread supplied): base 1.0, stress 2.0 index points (pip=1.0) - flagged.
+Originals verified by md5 at pack time; originals left untouched. Digest: REPORT.md / receipt.json / anomalies.csv (phase2_digest.py). Cost tiers from LIVE spread (user quote 26971.1/26972.1): base 1.0, stress 2.0 index points (pip=1.0; stress = +1pt assumption, flagged).
 
 | original file | original md5 | bytes | rows | first bar | last bar | .gz md5 | .gz bytes |
 |---|---|---|---|---|---|---|---|
