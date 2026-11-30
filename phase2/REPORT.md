@@ -1,54 +1,85 @@
 # USTEC PHASE II - DATA RECEIPT & DIGEST
 
-Run: phase2_digest.py (python 3.12.14) at 2026-11-30 08:28:01 UTC. Input dir: `/workspace/USTEC`. Files found: 2.
+Run: phase2_digest.py (python 3.12.14) at 2026-11-30 09:28:50 UTC. Input dir: `/workspace/USTEC`. Files found: 5.
 
 ## MANIFEST
 
 | file | bytes | md5 | rows | first bar | last bar | tf | claimed | actual | symbol |
 |---|---|---|---|---|---|---|---|---|---|
+| CCMonthCapture USTEC D1 20121219-20261130.csv | 192611 | f117245e78a0a7e910aca30e9f945790 | 3438 | 2012-12-19 22:00:00 | 2026-11-29 22:00:00 | d1 | 2012-2026 | 2012-12-19 22:00:00 .. 2026-11-29 22:00:00 | USTEC(NAS) |
 | CCMonthCapture USTEC D1 20210101-20261130.csv | 13811 | cb60d258bb006516cd522b5e5c2679b2 | 237 | 2026-01-01 22:00:00 | 2026-11-29 22:00:00 | d1 | 2021-2026 | 2026-01-01 22:00:00 .. 2026-11-29 22:00:00 | USTEC(NAS) |
+| CCMonthCapture USTEC h1 20190422-20261130.csv | 2517805 | 471caf3ab3abc17b206978be42cd4de4 | 44442 | 2019-04-22 04:00:00 | 2026-11-30 09:00:00 | h1 | 2019-2026 | 2019-04-22 04:00:00 .. 2026-11-30 09:00:00 | USTEC(NAS) |
+| CCMonthCapture USTEC h4 20140708-20261130.csv | 972794 | a4cab0db3aff791ee5af1a64725a25d9 | 17574 | 2014-07-08 13:00:00 | 2026-11-30 06:00:00 | h4 | 2014-2026 | 2014-07-08 13:00:00 .. 2026-11-30 06:00:00 | USTEC(NAS) |
 | CCMonthCapture USTEC t750 20210101-20261130.csv | 18305490 | ca3ed8b2764f3d170343fa85e28d2cb8 | 327218 | 2021-01-03 23:01:23 | 2026-11-30 07:58:45 | t750 | 2021-2026 | 2021-01-03 23:01:23 .. 2026-11-30 07:58:45 | USTEC(NAS) |
 
-- **d1**: 237 rows (1 file), 2026-01-01 22:00:00 .. 2026-11-29 22:00:00; overlap 0/0 identical, 0 conflicts.
+- **d1**: 3438 rows (2 files), 2012-12-19 22:00:00 .. 2026-11-29 22:00:00; overlap 236/237 identical, 1 conflicts.
+- **h1**: 44442 rows (1 file), 2019-04-22 04:00:00 .. 2026-11-30 09:00:00; overlap 0/0 identical, 0 conflicts.
+- **h4**: 17574 rows (1 file), 2014-07-08 13:00:00 .. 2026-11-30 06:00:00; overlap 0/0 identical, 0 conflicts.
 - **t750**: 327218 rows (1 file), 2021-01-03 23:01:23 .. 2026-11-30 07:58:45; overlap 0/0 identical, 0 conflicts.
 - **UNDER-DELIVERY vs filename**: CCMonthCapture USTEC D1 20210101-20261130.csv claims 2021-2026 but actual coverage starts 2026-01-01 (head missing 5+ years).
 
 ## FORMAT
 
+- CCMonthCapture USTEC D1 20121219-20261130.csv: 7 fields date,time,O,H,L,C,V confirmed
 - CCMonthCapture USTEC D1 20210101-20261130.csv: 7 fields date,time,O,H,L,C,V confirmed
+- CCMonthCapture USTEC h1 20190422-20261130.csv: 7 fields date,time,O,H,L,C,V confirmed
+- CCMonthCapture USTEC h4 20140708-20261130.csv: 7 fields date,time,O,H,L,C,V confirmed
 - CCMonthCapture USTEC t750 20210101-20261130.csv: 7 fields date,time,O,H,L,C,V confirmed
 
 ## INTEGRITY
 
-- **d1**: wrong-field-count 0; OHLC violations 0; duplicate ts 0; non-monotonic 0; zero-range 0; zero-volume 0.
+- **d1**: wrong-field-count 0; OHLC violations 0; duplicate ts 0; non-monotonic 0; zero-range 7; zero-volume 0.
+- **h1**: wrong-field-count 0; OHLC violations 0; duplicate ts 0; non-monotonic 0; zero-range 2; zero-volume 0.
+- **h4**: wrong-field-count 0; OHLC violations 0; duplicate ts 0; non-monotonic 0; zero-range 15; zero-volume 0.
 - **t750**: wrong-field-count 0; OHLC violations 0; duplicate ts 0; non-monotonic 0; zero-range 0; zero-volume 0.
+- **overlap conflicts (both readings, none silently picked)**: 1
+  - 2026-11-29 22:00:00: CCMonthCapture USTEC D1 20121219-20261130.csv O=26792.30000 H=27121.90000 L=26726.30000 C=26969.80000 V=269581 vs CCMonthCapture USTEC D1 20210101-20261130.csv O=26792.30000 H=27121.90000 L=26726.30000 C=27054.40000 V=235063
 
 ## GAPS & SEAMS
 
 Timezone evidence (finest timeframe t750): UTC: session-open days (first bar after a >6h gap) start at 21:00-23:59 in 99% of cases; the 21/22 split flips with US DST (EDT/EST), matching the 21:00/22:00 UTC session boundary (histogram in receipt.json).
-- d1 (thr 60.0h): weekend 48, holiday 0, UNEXPLAINED 0.
+- d1 (thr 60.0h): weekend 568, holiday 17, UNEXPLAINED 1.
+- h1 (thr 6.0h): weekend 392, holiday 7, UNEXPLAINED 5.
+- h4 (thr 10.0h): weekend 594, holiday 11, UNEXPLAINED 4.
 - t750 (thr 6.0h): weekend 308, holiday 5, UNEXPLAINED 1.
-  - UNEXPLAINED 2025-11-28 02:29:07 -> 2025-11-28 14:01:42 (11.5h)
-- holiday gaps by name: Christmas x2; New Year's Day x2; National Day of Mourning (Carter) x1
-- hole map **d1**: 45 zero-bar days (incl. 45 Fridays - this timeframe has no Friday bars in part of its range): 2026-01-02, 2026-01-09 ... (full map in receipt.json)
+  - UNEXPLAINED 2019-12-30 22:00:00 -> 2021-01-03 22:00:00 (8880.0h)
+  - UNEXPLAINED 2020-03-09 03:00:00 -> 2020-03-09 13:00:00 (10.0h)
+  - UNEXPLAINED 2020-03-15 22:00:00 -> 2020-03-16 13:00:00 (15.0h)
+  - UNEXPLAINED 2020-03-18 05:00:00 -> 2020-03-18 13:00:00 (8.0h)
+  - UNEXPLAINED 2020-12-31 18:00:00 -> 2021-02-01 00:00:00 (750.0h)
+  - UNEXPLAINED 2025-11-28 06:00:00 -> 2025-11-28 13:00:00 (7.0h)
+  - UNEXPLAINED 2014-09-26 05:00:00 -> 2014-09-26 17:00:00 (12.0h)
+  - UNEXPLAINED 2020-03-09 01:00:00 -> 2020-03-09 13:00:00 (12.0h)
+  - UNEXPLAINED 2020-03-15 21:00:00 -> 2020-03-16 13:00:00 (16.0h)
+  - UNEXPLAINED 2020-12-31 18:00:00 -> 2022-01-02 22:00:00 (8812.0h)
+  - ... 1 more unexplained gaps in receipt.json
+- holiday gaps by name: Christmas x15; New Year's Day x14; Good Friday x8; National Day of Mourning (Carter) x2; Independence Day x1
+- hole map **d1**: 898 zero-bar days (incl. 613 Fridays - this timeframe has no Friday bars in part of its range): 2012-12-24, 2012-12-31 ... (full map in receipt.json)
+- hole map **h1**: 29 zero-bar days: 2021-01-03..2021-01-08, 2021-01-10..2021-01-15 ... (full map in receipt.json)
+- hole map **h4**: 316 zero-bar days (incl. 48 Fridays - this timeframe has no Friday bars in part of its range): 2014-07-13, 2014-08-10 ... (full map in receipt.json)
 - hole map **t750**: 6 zero-bar days: 2022-12-25, 2023-01-01 ... (full map in receipt.json)
-- weekend seams: 303 total across timeframes, mean |drift| 0.00%, worst 5:
-  - [t750] 2023-10-13 20:29:13 -> 2023-10-15 22:00:15 close 14984.80000 reopen 15004.60000 drift +19.80000 (0.13%)
-  - [t750] 2023-03-10 21:57:37 -> 2023-03-12 22:05:55 close 11874.20000 reopen 11868.20000 drift -6.00000 (-0.05%)
-  - [t750] 2026-08-21 20:55:32 -> 2026-08-23 22:02:26 close 29263.00000 reopen 29255.10000 drift -7.90000 (-0.03%)
-  - [t750] 2022-02-25 21:53:26 -> 2022-02-27 23:03:29 close 13723.90000 reopen 13720.70000 drift -3.20000 (-0.02%)
-  - [t750] 2022-07-22 20:26:42 -> 2022-07-24 22:00:25 close 12400.80000 reopen 12398.80000 drift -2.00000 (-0.02%)
+- weekend seams: 1270 total across timeframes, mean |drift| 0.21%, worst 5:
+  - [h1] 2025-04-04 20:00:00 -> 2025-04-06 22:00:00 close 17331.50000 reopen 16776.80000 drift -554.70000 (-3.20%)
+  - [h4] 2025-04-04 17:00:00 -> 2025-04-06 21:00:00 close 17331.50000 reopen 16776.80000 drift -554.70000 (-3.20%)
+  - [h1] 2020-02-28 21:00:00 -> 2020-03-01 23:00:00 close 8557.90000 reopen 8316.70000 drift -241.20000 (-2.82%)
+  - [h4] 2020-02-28 18:00:00 -> 2020-03-01 22:00:00 close 8557.90000 reopen 8316.70000 drift -241.20000 (-2.82%)
+  - [h1] 2022-02-25 21:00:00 -> 2022-02-27 23:00:00 close 14195.10000 reopen 13824.70000 drift -370.40000 (-2.61%)
 
 ## BAD TICKS
 
-- **d1**: 80 flagged bars (delta_close x63; wick x57). Full rows in anomalies.csv.
+- **d1**: 728 flagged bars (delta_close x551; wick x514; C x11; H x3). Full rows in anomalies.csv.
+- **h1**: 252 flagged bars (delta_close x209; wick x128). Full rows in anomalies.csv.
+- **h4**: 584 flagged bars (delta_close x486; wick x307; C x14; H x4). Full rows in anomalies.csv.
 - **t750**: 30 flagged bars (delta_close x27; wick x15; H x2). Full rows in anomalies.csv.
 
 ## CROSS-VALIDATION
 
-- same-timeframe overlaps: no same-timeframe overlaps (one file per timeframe)
-- daily H/L t750 vs d1, printed-day: 237 days, H match 5 (2.1%), L match 13 (5.5%)
-- daily H/L t750 vs d1, session-day: 237 days, H match 204 (86.1%), L match 212 (89.5%)
+- same-timeframe overlaps: d1 236/237 identical
+- daily H/L t750 vs d1, printed-day: 1525 days, H match 39 (2.6%), L match 57 (3.7%)
+- daily H/L t750 vs d1, session-day: 1528 days, H match 1349 (88.3%), L match 1396 (91.4%)
+- daily H/L t750 vs h4, printed-day: 1527 days, H match 226, L match 202
+- daily H/L t750 vs h4, session-day: 1269 days, H match 117, L match 161
+- daily H/L h4 vs d1, session-day: 2688 days, H match 2020 (75.1%), L match 1971 (73.3%) - h4 grid is offset from the d1 day stamp, both readings reported
 
 ## CALIBRATION DIGEST
 
@@ -57,6 +88,14 @@ Timezone evidence (finest timeframe t750): UTC: session-open days (first bar aft
 ### d1 (reference bars/day ~n/a; ref ticks/day ~n/a (no tick file this run))
 
 - d1: cross-validation/synthetic frame; per-year table and 2021+ stats in receipt.json.
+
+### h1 (reference bars/day ~n/a; ref ticks/day ~n/a (no tick file this run))
+
+- h1: cross-validation/synthetic frame; per-year table and 2021+ stats in receipt.json.
+
+### h4 (reference bars/day ~n/a; ref ticks/day ~n/a (no tick file this run))
+
+- h4: cross-validation/synthetic frame; per-year table and 2021+ stats in receipt.json.
 
 ### t750 (reference bars/day ~n/a; ref ticks/day ~n/a (no tick file this run))
 
@@ -68,7 +107,7 @@ Timezone evidence (finest timeframe t750): UTC: session-open days (first bar aft
 - t500 ABSENT: MA layer not runnable; t500 exports required.
 - t100 entry layer ABSENT - faithful-transpose cells not yet runnable offline; t100 exports still required. t300/t750 cells are not derivable from t500 alone.
 - not present in this run: t300, t500. t300 would be derivable from t100 (groups of 3, phase calibrated by sweep) if t100 present; t750 from t1 ticks (groups of 750) where tick coverage exists; neither is derivable from a coarser bar file alone.
-- present extra timeframes enabling cross-validation: t750, d1. NOT present in this run: t300.
+- present extra timeframes enabling cross-validation: t750, h4, d1. NOT present in this run: t300.
 - No strategy backtest in this run - receipt and digest only; the strategy grid is a separate, later prompt.
 
 ## METHOD
